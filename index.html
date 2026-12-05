@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>MONOPLAY — Monochrome Spotify Playlists</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(20px, 5vw, 48px) clamp(14px, 4vw, 24px);
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: clamp(24px, 5vw, 40px);
+            border-bottom: 1px solid #262626;
+            padding-bottom: clamp(16px, 3vw, 20px);
+            width: 100%;
+            max-width: 960px;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 6vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #ffffff;
+            padding-left: 0.22em; /* Optical centering for letter-spacing */
+        }
+
+        .subtitle {
+            margin-top: 8px;
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+            color: #888888;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+            gap: clamp(20px, 4vw, 32px);
+            width: 100%;
+            max-width: 960px;
+        }
+
+        .playlist-card {
+            background-color: #080808;
+            border: 1px solid #262626;
+            border-radius: 12px;
+            padding: clamp(14px, 3vw, 20px);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+            width: 100%;
+        }
+
+        @media (hover: hover) {
+            .playlist-card:hover {
+                border-color: #ffffff;
+                transform: translateY(-2px);
+            }
+            .playlist-card:hover iframe {
+                filter: grayscale(85%) contrast(105%);
+            }
+            .external-link:hover {
+                background-color: #ffffff;
+                color: #000000;
+                border-color: #ffffff;
+            }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .card-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #e5e5e5;
+        }
+
+        .external-link {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #ffffff;
+            text-decoration: none;
+            border: 1px solid #404040;
+            padding: 8px 12px; /* Larger touch target for mobile */
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .external-link:active {
+            background-color: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        iframe {
+            border-radius: 8px;
+            display: block;
+            width: 100%;
+            height: 380px;
+            border: none;
+            filter: grayscale(100%) contrast(105%);
+            transition: filter 0.3s ease;
+        }
+
+        @media (max-width: 480px) {
+            iframe {
+                height: 352px; /* Compact embed height ideal for mobile viewports */
+            }
+        }
+
+        footer {
+            margin-top: clamp(32px, 6vw, 48px);
+            font-size: 0.7rem;
+            color: #555555;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MONOPLAY</h1>
+        <p class="subtitle">Curated Sound &bull; Black &amp; White</p>
+    </header>
+
+    <main class="container">
+        <section class="playlist-card">
+            <div class="card-header">
+                <span class="card-title">01 / Mix</span>
+                <a href="https://open.spotify.com/playlist/3lZPx8nXLGSvaHrliUXO7G" target="_blank" rel="noopener noreferrer" class="external-link">Open App</a>
+            </div>
+            <iframe 
+                src="https://open.spotify.com/embed/playlist/3lZPx8nXLGSvaHrliUXO7G?utm_source=generator&theme=0" 
+                allowfullscreen="" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy">
+            </iframe>
+        </section>
+
+        <section class="playlist-card">
+            <div class="card-header">
+                <span class="card-title">02 / Mix</span>
+                <a href="https://open.spotify.com/playlist/1rXP5DXZgBmJIPlDAbKZch" target="_blank" rel="noopener noreferrer" class="external-link">Open App</a>
+            </div>
+            <iframe 
+                src="https://open.spotify.com/embed/playlist/1rXP5DXZgBmJIPlDAbKZch?utm_source=generator&theme=0" 
+                allowfullscreen="" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy">
+            </iframe>
+        </section>
+    </main>
+
+    <footer>
+        MONOPLAY &mdash; Spotify Web Embed
+    </footer>
+
+</body>
+</html>
